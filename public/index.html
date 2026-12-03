@@ -4,6 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Buddy Chat</title>
+  <link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#075e54">
   <style>
     body { font-family: sans-serif; margin: 0; background: #ece5dd; }
     .screen { max-width: 500px; margin: auto; padding: 16px; }
@@ -61,6 +63,7 @@
 
   <script src="/socket.io/socket.io.js"></script>
   <script>
+    if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js');
     const socket = io();
     let currentRoom = '';
     let pickedMsgId = null;
